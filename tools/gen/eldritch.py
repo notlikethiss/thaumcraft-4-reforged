@@ -98,6 +98,17 @@ def generate(ctx):
     for name, texture in ITEMS.items():
         ctx.generated_item(name, texture)
 
+    ctx.mineable(
+        "pickaxe",
+        "eldritch_altar",
+        "eldritch_obelisk",
+        "eldritch_capstone",
+        "glowing_crusted_stone",
+        "glyphed_stone",
+        "crusted_opening",
+        "runed_stone",
+    )
+
     dimension_type = {
         "ambient_light": 0.0,
         "attributes": {
