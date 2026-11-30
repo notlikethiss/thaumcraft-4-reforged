@@ -1,12 +1,17 @@
 package thaumcraft.item;
 
+import java.util.function.Consumer;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.Level;
 import thaumcraft.aspect.Aspect;
 import thaumcraft.registry.ModSounds;
@@ -59,5 +64,13 @@ public class ThaumonomiconItem extends Item {
             ResearchClientHooks.openBook();
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag flag) {
+        if (cheat) {
+            builder.accept(Component.translatable("tc.cheatsheet"));
+        }
+        super.appendHoverText(stack, context, display, builder, flag);
     }
 }
