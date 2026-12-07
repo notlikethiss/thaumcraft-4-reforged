@@ -10,6 +10,7 @@ on:
       - "tools/**"
       - "research.xml"
       - "cmds"
+  pull_request:
   workflow_dispatch:
 
 concurrency:
@@ -47,7 +48,15 @@ jobs:
           chmod +x gradlew
           ./gradlew build
 
+      - name: Upload jar
+        uses: actions/upload-artifact@v4
+        with:
+          name: thaumcraft-4-reforged-${{ steps.props.outputs.version }}-${{ steps.props.outputs.mc }}
+          path: build/libs/*.jar
+          if-no-files-found: error
+
       - name: Publish release
+        if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
           MC: ${{ steps.props.outputs.mc }}

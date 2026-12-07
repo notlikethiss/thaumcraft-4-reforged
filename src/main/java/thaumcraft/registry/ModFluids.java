@@ -96,12 +96,20 @@ public final class ModFluids {
 
         @Override
         public float getOwnHeight(net.minecraft.world.level.material.FluidState state) {
-            return getAmount(state) / (float) LiquidDeathBlock.QUANTA_PER_BLOCK;
+            int amount = Math.max(0, Math.min(getAmount(state), LiquidDeathBlock.QUANTA_PER_BLOCK));
+            return amount / (float) LiquidDeathBlock.QUANTA_PER_BLOCK;
         }
 
         @Override
         protected BlockState createLegacyBlock(net.minecraft.world.level.material.FluidState state) {
-            int level = isSource(state) ? 0 : LiquidDeathBlock.QUANTA_PER_BLOCK - getAmount(state);
+            if (isSource(state)) {
+                return ModBlocks.LIQUID_DEATH.get().defaultBlockState().setValue(LiquidBlock.LEVEL, 0);
+            }
+
+            // FlowingFluid.LEVEL can expose amounts outside this block's 4-quanta system
+            // (e.g. 5..8), which would compute an invalid negative LiquidBlock.LEVEL.
+            int amount = Math.max(1, Math.min(getAmount(state), LiquidDeathBlock.QUANTA_PER_BLOCK - 1));
+            int level = LiquidDeathBlock.QUANTA_PER_BLOCK - amount; // valid flowing levels: 1..3
             return ModBlocks.LIQUID_DEATH.get().defaultBlockState().setValue(LiquidBlock.LEVEL, level);
         }
 
